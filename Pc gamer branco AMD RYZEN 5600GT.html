@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Surpresa </title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html><html lang="pt-br">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Convite Especial</title>
+
+  <style>
+
+    :root{
+
+      --bg1:#ff9a9e; --bg2:#fad0c4;
+
+      --card-bg: rgba(255,255,255,.9);
+
+      --txt:#333; --ok:#18a558; --ok-h:#12924a; --no:#ff4d4f;
+
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+
+      background: radial-gradient(1200px 800px at 20% 10%, #ffe3e8 0%, transparent 60%),
+
+                  radial-gradient(1000px 700px at 90% 80%, #ffe9f1 0%, transparent 55%),
+
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+
+      overflow:hidden;
+
+    }
+
+    .container{
+
+      position:relative;
+
+      text-align:center; background:var(--card-bg);
+
+      padding:32px 28px; border-radius:22px; width:min(92vw, 430px);
+
+      box-shadow:0 18px 45px rgba(0,0,0,.18);
+
+      backdrop-filter: blur(6px);
+
+      animation: floatIn .6s ease both;
+
+    }
+
+    @keyframes floatIn{from{opacity:0; transform: translateY(10px) scale(.98)} to{opacity:1; transform:translateY(0) scale(1)}}h1{margin:0 0 18px; font-size:clamp(1.4rem, 2.4vw + 1rem, 2rem); color:var(--txt)}
+
+.buttons{display:flex; gap:12px; justify-content:center; margin-top:12px; position:relative}
+
+button{
+
+  font-size:1.05rem; padding:12px 20px; border:none; border-radius:12px; cursor:pointer; user-select:none;
+
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+
+  box-shadow:0 6px 16px rgba(0,0,0,.12);
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+#sim{background:var(--ok); color:#fff}
+
+#sim:hover{transform: translateY(-1px); box-shadow:0 10px 22px rgba(24,165,88,.35); background:var(--ok-h)}
+
+#nao{background:var(--no); color:#fff; position:relative}
+
+#mensagem{display:none; margin-top:18px; font-size:1.2rem; color:#444}
+
+.show{display:block; animation: pop .5s ease}
+
+@keyframes pop{0%{transform:scale(.9); opacity:.2} 60%{transform:scale(1.05)} 100%{transform:scale(1); opacity:1}}
+
+#combo {margin-top:10px; font-weight:bold; color:#e60073; display:none;}
+
+/* Tela final */
+
+.finalizacao {
+
+  display:flex; position:fixed; inset:0; background:rgba(0,0,0,.85);
+
+  color:#fff; font-size:2rem; align-items:center; justify-content:center;
+
+  text-align:center; flex-direction:column; z-index:999; animation: fadeIn .6s ease both;
+
+  animation-iteration-count: 1;
+
+}
+
+.finalizacao p {
+
+  animation: pulse 1s infinite alternate;
+
+}
+
+@keyframes fadeIn {from{opacity:0} to{opacity:1}}
+
+@keyframes pulse {0%{transform: scale(1)} 100%{transform: scale(1.1)}}
+
+/* Coraçõezinhos caindo */
+
+.heart{position:fixed; top:-40px; font-size:24px; pointer-events:none; will-change: transform, opacity;}
+
+@keyframes fall {
+
+  0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity:1; }
+
+  100% { transform: translateY(110vh) translateX(var(--drift)) rotate(360deg); opacity:0; }
+
+}
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <h1 id="pergunta">Você gostaria de sair comigo? 💖</h1>
+
+    <div class="buttons">
+
+      <button id="sim">Sim 😍</button>
+
+      <button id="nao">Não 🙈</button>
+
+    </div>
+
+    <div id="mensagem">Aeee! Vai ser incrível no fliperama 💕👾🎮</div>
+
+    <div id="combo">Combo: 0x 🔥</div>
+
+  </div>  <script>
+
+    const btnSim = document.getElementById("sim");
+
+    const btnNao = document.getElementById("nao");
+
+    const msg = document.getElementById("mensagem");
+
+    const pergunta = document.getElementById("pergunta");
+
+    const combo = document.getElementById("combo");
+
+    const mainContainer = document.getElementById("mainContainer");
+
+    let etapa = 1;
+
+    let accepted = false;
+
+    let comboCount = 0;
+
+    btnSim.addEventListener("click", () => {
+
+      comboCount++;
+
+      combo.style.display = "block";
+
+      combo.textContent = `Combo: ${comboCount}x 🔥`;
+
+      btnSim.style.transform = 'scale(1.2)';
+
+      setTimeout(() => btnSim.style.transform = '', 100); // tempo de clique mais rápido
+
+      if (etapa === 1) {
+
+        pergunta.textContent = "cineminha talvez? 🎬🍿";
+
+        etapa = 2;
+
+      } else if (etapa === 2) {
+
+        pergunta.textContent = "E depois um fliperama? 👾🎮";
+
+        etapa = 3;
+
+      } else if (etapa === 3) {
+
+        if (accepted) return;
+
+        accepted = true;
+
+        msg.classList.add("show");
+
+        dispararCoracoes(38);
+
+        setTimeout(() => {
+
+          mainContainer.style.display = 'none';
+
+          const finalizacao = document.createElement('div');
+
+          finalizacao.className = 'finalizacao';
+
+          finalizacao.innerHTML = `<p>Mal posso esperar! 💕✨</p>`;
+
+          document.body.appendChild(finalizacao);
+
+          dispararCoracoes(50);
+
+        }, 1000); // tempo menor para finalização aparecer mais rápido
+
+      }
+
+    });
+
+    btnNao.addEventListener("mousemove", moverBotaoFujao);
+
+    btnNao.addEventListener("mouseover", moverBotaoFujao);
+
+    function moverBotaoFujao(){
+
+      const bounds = mainContainer.getBoundingClientRect();
+
+      const maxX = Math.min(window.innerWidth - bounds.left - btnNao.offsetWidth, bounds.width - 10);
+
+      const maxY = Math.min(window.innerHeight - bounds.top - btnNao.offsetHeight, bounds.height - 10);
+
+      const x = (Math.random() * (maxX*2)) - maxX;
+
+      const y = (Math.random() * (maxY*2)) - maxY;
+
+      btnNao.style.transform = `translate(${x}px, ${y}px)`;
+
+    }
+
+    function dispararCoracoes(qtd=30){
+
+      for(let i=0;i<qtd;i++){
+
+        setTimeout(criarCoracao, i*50); // corações caem mais rápido
+
+      }
+
+    }
+
+    function criarCoracao(){
+
+      const heart = document.createElement('div');
+
+      heart.className = 'heart';
+
+      heart.textContent = Math.random() < 0.5 ? '❤️' : '💖';
+
+      const left = Math.random()*100;
+
+      const drift = (Math.random()*120 - 60) + 'px';
+
+      const size = 18 + Math.random()*22;
+
+      const dur = 3 + Math.random()*3;
+
+      heart.style.left = left + 'vw';
+
+      heart.style.setProperty('--drift', drift);
+
+      heart.style.fontSize = size + 'px';
+
+      heart.style.animation = `fall ${dur}s linear forwards`;
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=> heart.remove(), dur*1000 + 300);
+
+    }
+
+  </script></body>
+
+</html>
+<!-- partial -->
+  
+</body>
+</html>
